@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Galeria GitHub | Davi Walker</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#fff;
+  color:#222;
+}
+
+header{
+  padding:30px 5%;
+  border-bottom:1px solid #eee;
+}
+
+header h1{font-size:26px}
+header p{color:#777;margin-top:8px}
+
+main{
+  max-width:1300px;
+  margin:auto;
+  padding:30px 5%;
+}
+
+.filtros{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0;
+}
+
+input,select{
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:5px;
+  font-size:15px;
+  background:white;
+}
+
+#status{
+  margin:18px 0;
+  color:#666;
+  line-height:1.6;
+}
+
+#galeria{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.card{
+  border:1px solid #eee;
+  border-radius:5px;
+  overflow:hidden;
+  min-width:0;
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  display:block;
+  object-fit:cover;
+  background:#f3f3f3;
+}
+
+.info{
+  padding:10px;
+  font-size:12px;
+  color:#666;
+  overflow-wrap:anywhere;
+}
+
+.info strong{
+  display:block;
+  color:#222;
+  margin-bottom:5px;
+}
+
+.info a{
+  display:inline-block;
+  margin-top:8px;
+  color:#174ea6;
+}
+
+.paginacao{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  margin:30px 0;
+}
+
+button{
+  padding:12px 18px;
+  border:0;
+  border-radius:5px;
+  background:#174ea6;
+  color:white;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+footer{
+  padding:25px;
+  text-align:center;
+  border-top:1px solid #eee;
+  color:#777;
+}
+
+@media(max-width:650px){
+  #galeria{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .card img{height:160px}
+  header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Galeria de Imagens</h1>
+  <p>Fotos dos projetos públicos do GitHub.</p>
+</header>
+
+<main>
+
+<h2>Todas as fotos</h2>
+
+<div class="filtros">
+  <input
+    id="pesquisa"
+    type="search"
+    placeholder="Pesquisar nome da foto..."
+  >
+
+  <select id="repositorio">
+    <option value="">Todos os repositórios</option>
+  </select>
+</div>
+
+<div id="status">Preparando busca...</div>
+
+<div id="galeria"></div>
+
+<div class="paginacao">
+  <button id="anterior" disabled>Anterior</button>
+  <span id="pagina">Página 0</span>
+  <button id="proximo" disabled>Próxima</button>
+</div>
+
+</main>
+
+<footer>
+  Imagens hospedadas no GitHub.
+</footer>
+
+<script>
+const USUARIO = "walker484";
+const POR_PAGINA = 50;
+
+const extensoes = /\.(jpg|jpeg|png|webp|gif)$/i;
+
+const galeria = document.getElementById("galeria");
+const statusEl = document.getElementById("status");
+const pesquisa = document.getElementById("pesquisa");
+const repositorio = document.getElementById("repositorio");
+const paginaEl = document.getElementById("pagina");
+
+let imagens = [];
+let filtradas = [];
+let paginaAtual = 1;
+let buscando = false;
+
+async function consultar(url){
+
+  const resposta = await fetch(url);
+
+  if(resposta.status === 403 || resposta.status === 429){
+    throw new Error(
+      "Limite de consultas do GitHub atingido. Aguarde e tente novamente."
+    );
+  }
+
+  if(!resposta.ok){
+    throw new Error("Erro HTTP " + resposta.status);
+  }
+
+  return resposta.json();
+}
+
+async function buscarRepositorios(){
+
+  let lista = [];
+  let pagina = 1;
+
+  while(true){
+
+    const dados = await consultar(
+      `https://api.github.com/users/${USUARIO}/repos?type=owner&per_page=100&page=${pagina}`
+    );
+
+    lista.push(...dados);
+
+    if(dados.length < 100) break;
+
+    pagina++;
+  }
+
+  return lista;
+}
+
+async function buscarImagens(repo){
+
+  const dados = await consultar(
+    `https://api.github.com/repos/${USUARIO}/${repo.name}/git/trees/${encodeURIComponent(repo.default_branch)}?recursive=1`
+  );
+
+  if(dados.truncated){
+    console.warn("Árvore incompleta:",repo.name);
+  }
+
+  return dados.tree.filter(item =>
+    item.type === "blob" &&
+    extensoes.test(item.path)
+  );
+}
+
+function adicionarFoto(repo,arquivo){
+
+  const caminho = arquivo.path
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/");
+
+  const url =
+    `https://raw.githubusercontent.com/${USUARIO}/${repo.name}/${encodeURIComponent(repo.default_branch)}/${caminho}`;
+
+  imagens.push({
+    nome:arquivo.path.split("/").pop(),
+    caminho:arquivo.path,
+    pasta:arquivo.path.includes("/")
+      ? arquivo.path.substring(0,arquivo.path.lastIndexOf("/"))
+      : "Raiz",
+    repositorio:repo.name,
+    url:url
+  });
+}
+
+async function iniciarBusca(){
+
+  if(buscando) return;
+
+  buscando = true;
+  galeria.innerHTML = "";
+  statusEl.textContent = "Buscando repositórios...";
+  imagens = [];
+
+  try{
+
+    const repos = await buscarRepositorios();
+
+    for(let i=0;i<repos.length;i++){
+
+      const repo = repos[i];
+
+      statusEl.textContent =
+        `Analisando ${i+1} de ${repos.length}: ${repo.name} | ${imagens.length} fotos encontradas`;
+
+      try{
+
+        const fotos = await buscarImagens(repo);
+
+        fotos.forEach(foto => adicionarFoto(repo,foto));
+
+      }catch(erro){
+
+        console.warn("Erro no repositório:",repo.name,erro);
+
+      }
+    }
+
+    const nomes = [...new Set(
+      imagens.map(foto => foto.repositorio)
+    )].sort();
+
+    nomes.forEach(nome => {
+
+      const opcao = document.createElement("option");
+
+      opcao.value = nome;
+      opcao.textContent = nome;
+
+      repositorio.appendChild(opcao);
+
+    });
+
+    aplicarFiltros();
+
+    statusEl.textContent =
+      `Busca concluída: ${imagens.length} imagens encontradas em ${nomes.length} repositórios.`;
+
+  }catch(erro){
+
+    statusEl.textContent = erro.message;
+
+  }finally{
+
+    buscando = false;
+
+  }
+}
+
+function aplicarFiltros(){
+
+  const termo = pesquisa.value.toLowerCase().trim();
+  const repo = repositorio.value;
+
+  filtradas = imagens.filter(foto => {
+
+    const texto =
+      `${foto.nome} ${foto.caminho} ${foto.repositorio}`.toLowerCase();
+
+    return texto.includes(termo) &&
+      (!repo || foto.repositorio === repo);
+
+  });
+
+  paginaAtual = 1;
+  mostrarFotos();
+}
+
+function mostrarFotos(){
+
+  galeria.innerHTML = "";
+
+  const totalPaginas = Math.ceil(
+    filtradas.length / POR_PAGINA
+  );
+
+  const inicio = (paginaAtual-1)*POR_PAGINA;
+
+  const lote = filtradas.slice(
+    inicio,
+    inicio+POR_PAGINA
+  );
+
+  lote.forEach(foto => {
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = foto.url;
+    img.alt = foto.nome;
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const nome = document.createElement("strong");
+    nome.textContent = foto.nome;
+
+    const origem = document.createElement("span");
+    origem.textContent =
+      "Repositório: " + foto.repositorio +
+      " | Pasta: " + foto.pasta;
+
+    const link = document.createElement("a");
+    link.href = foto.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Abrir foto original";
+
+    img.onerror = () => card.remove();
+
+    info.appendChild(nome);
+    info.appendChild(origem);
+    info.appendChild(document.createElement("br"));
+    info.appendChild(link);
+
+    card.appendChild(img);
+    card.appendChild(info);
+
+    galeria.appendChild(card);
+
+  });
+
+  statusEl.textContent =
+    `${filtradas.length} fotos encontradas de ${imagens.length} carregadas.`;
+
+  paginaEl.textContent =
+    `Página ${totalPaginas ? paginaAtual : 0} de ${totalPaginas}`;
+
+  document.getElementById("anterior").disabled =
+    paginaAtual <= 1;
+
+  document.getElementById("proximo").disabled =
+    paginaAtual >= totalPaginas;
+}
+
+pesquisa.addEventListener("input",aplicarFiltros);
+repositorio.addEventListener("change",aplicarFiltros);
+
+document.getElementById("anterior").onclick = () => {
+
+  if(paginaAtual>1){
+    paginaAtual--;
+    mostrarFotos();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+};
+
+document.getElementById("proximo").onclick = () => {
+
+  const total = Math.ceil(filtradas.length/POR_PAGINA);
+
+  if(paginaAtual<total){
+    paginaAtual++;
+    mostrarFotos();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+};
+
+iniciarBusca();
+</script>
+
+</body>
+</html>

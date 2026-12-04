@@ -4,89 +4,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galeria de Imagens - Walker</title>
+<title>WALKER MÍDIA</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f5f6f8;
+ background:#fff;
  color:#222;
 }
 header{
  background:#fff;
- padding:22px 16px;
  border-bottom:1px solid #ddd;
+ padding:22px 16px;
 }
 .container{max-width:1200px;margin:auto;padding:18px}
-h2{margin:0 0 8px}
-.sub{color:#777;font-size:14px}
-.controls{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
+h2{margin:0}
+.sub{color:#777;font-size:13px;margin-top:7px}
+nav{
+ display:flex;gap:8px;flex-wrap:wrap;
  margin:20px 0;
 }
-select,input,button{
- padding:12px;
+nav button{
+ background:#f1f1f1;color:#222;
  border:1px solid #ddd;
- border-radius:7px;
- background:white;
- font-size:14px;
+ padding:12px 15px;border-radius:7px;
 }
-select,input{flex:1;min-width:150px}
-button{cursor:pointer;background:#174ea6;color:white;border:0}
-button:disabled{opacity:.4;cursor:not-allowed}
-#status{font-size:14px;color:#666;margin:15px 0}
+nav button.active{
+ background:#174ea6;color:white;
+}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;
+ margin:20px 0;
+}
+input,select,button{
+ padding:12px;border:1px solid #ddd;
+ border-radius:7px;font-size:14px;
+}
+input,select{flex:1;min-width:150px}
+button{cursor:pointer}
+.primary{background:#174ea6;color:white;border:0}
+#status{font-size:13px;color:#777;margin:15px 0}
 #gallery{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
  gap:12px;
 }
 .photo{
- background:white;
- border-radius:9px;
- overflow:hidden;
- border:1px solid #eee;
+ background:white;border:1px solid #eee;
+ border-radius:9px;overflow:hidden;
 }
 .photo img{
- width:100%;
- height:155px;
- object-fit:cover;
- display:block;
+ width:100%;height:155px;
+ object-fit:cover;display:block;
  cursor:pointer;
 }
 .photo p{
- margin:0;
- padding:8px;
- font-size:12px;
- overflow-wrap:anywhere;
+ padding:8px;margin:0;
+ font-size:12px;overflow-wrap:anywhere;
 }
 .pagination{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:15px;
- margin:25px 0;
+ display:flex;justify-content:center;
+ align-items:center;gap:15px;margin:25px 0;
 }
+.section{display:none}
+.section.active{display:block}
+.folder{
+ border:1px solid #ddd;border-radius:9px;
+ padding:18px;margin:10px 0;
+ display:flex;align-items:center;gap:12px;
+}
+.folder strong{display:block}
+.folder small{color:#777}
 #viewer{
- display:none;
- position:fixed;
- inset:0;
- background:#000e;
- z-index:10;
- justify-content:center;
- align-items:center;
+ display:none;position:fixed;inset:0;
+ background:#000e;z-index:10;
+ justify-content:center;align-items:center;
  padding:15px;
 }
-#viewer img{max-width:100%;max-height:85vh;object-fit:contain}
-#viewer button{
- position:absolute;
- top:15px;
- right:15px;
-}
-footer{text-align:center;color:#888;padding:20px;font-size:12px}
+#viewer img{max-width:100%;max-height:85vh}
+#viewer button{position:absolute;right:15px;top:15px}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
 </style>
 </head>
 
@@ -94,34 +93,60 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
 
 <header>
  <div class="container">
-  <h2>Galeria de Imagens</h2>
-  <div class="sub">Fotos dos projetos públicos do GitHub.</div>
+  <h2>WALKER MÍDIA</h2>
+  <div class="sub">Central de arquivos e projetos</div>
  </div>
 </header>
 
 <main class="container">
 
- <h3>Todas as fotos</h3>
+<nav>
+ <button class="active" data-tab="fotos">Fotos</button>
+ <button data-tab="videos">Vídeos</button>
+ <button data-tab="pix">Comprovantes PIX</button>
+ <button data-tab="documentos">Documentos</button>
+</nav>
 
+<section id="fotos" class="section active">
+ <h3>Galeria de fotos</h3>
  <div class="controls">
   <select id="repos">
    <option value="all">Todos os repositórios</option>
   </select>
-
-  <input id="search" placeholder="Pesquisar foto ou arquivo...">
-
-  <button id="refresh">Atualizar</button>
+  <input id="search" placeholder="Pesquisar foto...">
+  <button class="primary" id="refresh">Atualizar</button>
  </div>
-
  <div id="status">Preparando galeria...</div>
-
  <div id="gallery"></div>
-
  <div class="pagination">
   <button id="prev">Anterior</button>
   <span id="page">Página 1</span>
   <button id="next">Próxima</button>
  </div>
+</section>
+
+<section id="videos" class="section">
+ <h3>Vídeos do GitHub</h3>
+ <p>Arquivos de vídeo encontrados nos repositórios públicos.</p>
+ <div id="videoList"></div>
+</section>
+
+<section id="pix" class="section">
+ <h3>Comprovantes PIX</h3>
+ <div class="folder">
+  <span>📁</span>
+  <div>
+   <strong>Comprovantes PIX</strong>
+   <small>Área reservada para organização dos comprovantes.</small>
+  </div>
+ </div>
+ <p>Os comprovantes privados não são acessados nesta versão. Não publique documentos financeiros em repositórios públicos.</p>
+</section>
+
+<section id="documentos" class="section">
+ <h3>Documentos</h3>
+ <div id="documentList"></div>
+</section>
 
 </main>
 
@@ -130,36 +155,37 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
  <img id="bigImage" alt="Imagem ampliada">
 </div>
 
-<footer>Galeria Walker • Imagens hospedadas no GitHub</footer>
+<footer>WALKER MÍDIA • Seus arquivos organizados</footer>
 
 <script>
-const USER = "walker484";
-const PER_PAGE = 30;
-const CACHE_HOURS = 24;
+const USER="walker484";
+const PER_PAGE=30;
+const CACHE_HOURS=24;
 
-let photos = [];
-let currentPage = 1;
-let selectedRepo = "all";
-let loading = false;
-let repoList = [];
+let photos=[];
+let videos=[];
+let documents=[];
+let currentPage=1;
+let selectedRepo="all";
+let repoList=[];
+let loading=false;
 
-const gallery = document.getElementById("gallery");
-const statusBox = document.getElementById("status");
-const repoSelect = document.getElementById("repos");
+const gallery=document.getElementById("gallery");
+const statusBox=document.getElementById("status");
+const repoSelect=document.getElementById("repos");
 
-const imageExtensions = /\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i;
+const imageExt=/\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i;
+const videoExt=/\.(mp4|webm|mov|m4v|ogv)$/i;
+const docExt=/\.(pdf|doc|docx|xls|xlsx|txt|csv)$/i;
 
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open("WalkerGaleria",1);
-
+  const request=indexedDB.open("WalkerMidia",1);
   request.onupgradeneeded=()=>{
    const db=request.result;
-   if(!db.objectStoreNames.contains("cache")){
+   if(!db.objectStoreNames.contains("cache"))
     db.createObjectStore("cache");
-   }
   };
-
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
@@ -169,13 +195,12 @@ async function getCache(key){
  try{
   const db=await openDB();
   return await new Promise(resolve=>{
-   const tx=db.transaction("cache","readonly");
-   const req=tx.objectStore("cache").get(key);
+   const req=db.transaction("cache","readonly")
+    .objectStore("cache").get(key);
    req.onsuccess=()=>{
     const item=req.result;
-    if(item && Date.now()-item.time<CACHE_HOURS*3600000){
-     resolve(item.data);
-    }else resolve(null);
+    resolve(item && Date.now()-item.time<CACHE_HOURS*3600000
+     ?item.data:null);
    };
    req.onerror=()=>resolve(null);
   });
@@ -185,11 +210,8 @@ async function getCache(key){
 async function saveCache(key,data){
  try{
   const db=await openDB();
-  const tx=db.transaction("cache","readwrite");
-  tx.objectStore("cache").put({
-   time:Date.now(),
-   data:data
-  },key);
+  db.transaction("cache","readwrite")
+   .objectStore("cache").put({time:Date.now(),data},key);
  }catch(e){}
 }
 
@@ -197,78 +219,61 @@ async function github(url){
  const response=await fetch(url);
 
  if(response.status===403 || response.status===429){
-  const reset=response.headers.get("X-RateLimit-Reset");
-  let message="Limite de consultas do GitHub atingido.";
-  if(reset){
-   message+=" Tente novamente após "+
-    new Date(Number(reset)*1000).toLocaleTimeString("pt-BR");
-  }
-  throw new Error(message);
+  throw new Error("Limite de consultas do GitHub atingido. Aguarde e tente novamente.");
  }
-
- if(!response.ok){
-  throw new Error("Erro ao consultar GitHub: "+response.status);
- }
+ if(!response.ok)
+  throw new Error("Erro no GitHub: "+response.status);
 
  return response.json();
 }
 
 async function getRepos(){
  const cached=await getCache("repos");
-
- if(cached){
-  return cached;
- }
+ if(cached)return cached;
 
  let all=[];
-
  for(let page=1;page<=3;page++){
   const data=await github(
    `https://api.github.com/users/${USER}/repos?type=public&per_page=100&page=${page}`
   );
-
   all=all.concat(data);
-
   if(data.length<100)break;
  }
-
  all=all.filter(r=>!r.archived);
  await saveCache("repos",all);
  return all;
 }
 
-async function getRepoPhotos(repo){
- const key="repo_"+repo.name;
- const cached=await getCache(key);
+function rawURL(repo,branch,path){
+ return `https://raw.githubusercontent.com/${USER}/${repo}/${encodeURIComponent(branch)}/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
 
+async function getRepoFiles(repo){
+ const key="files_"+repo.name;
+ const cached=await getCache(key);
  if(cached)return cached;
 
  const branch=encodeURIComponent(repo.default_branch);
-
  const tree=await github(
   `https://api.github.com/repos/${USER}/${repo.name}/git/trees/${branch}?recursive=1`
  );
 
- if(tree.truncated){
+ if(tree.truncated)
   throw new Error("Repositório muito grande: "+repo.name);
- }
 
- const result=tree.tree
-  .filter(file=>file.type==="blob" && imageExtensions.test(file.path))
-  .map(file=>({
-   name:file.path.split("/").pop(),
-   path:file.path,
-   repo:repo.name,
-   url:`https://raw.githubusercontent.com/${USER}/${repo.name}/${branch}/${file.path.split("/").map(encodeURIComponent).join("/")}`
-  }));
+ const files=tree.tree.filter(f=>f.type==="blob").map(file=>({
+  name:file.path.split("/").pop(),
+  path:file.path,
+  repo:repo.name,
+  url:rawURL(repo.name,repo.default_branch,file.path)
+ }));
 
- await saveCache(key,result);
- return result;
+ await saveCache(key,files);
+ return files;
 }
 
 function populateRepos(){
  repoSelect.innerHTML='<option value="all">Todos os repositórios</option>';
-
  repoList.forEach(repo=>{
   const option=document.createElement("option");
   option.value=repo.name;
@@ -279,11 +284,14 @@ function populateRepos(){
 
 async function loadGallery(force=false){
  if(loading)return;
-
  loading=true;
+
  photos=[];
+ videos=[];
+ documents=[];
  gallery.innerHTML="";
- currentPage=1;
+ document.getElementById("videoList").innerHTML="";
+ document.getElementById("documentList").innerHTML="";
 
  try{
   statusBox.textContent="Localizando repositórios...";
@@ -301,61 +309,56 @@ async function loadGallery(force=false){
   repoList=await getRepos();
   populateRepos();
 
-  const total=repoList.length;
-  let completed=0;
-
-  statusBox.textContent=`${total} repositórios encontrados. Procurando imagens...`;
-
-  // Busca progressivamente, com no máximo 3 consultas simultâneas.
   for(let i=0;i<repoList.length;i+=3){
    const batch=repoList.slice(i,i+3);
+   const results=await Promise.all(batch.map(async repo=>{
+    try{return await getRepoFiles(repo)}
+    catch(e){
+     console.warn(repo.name,e);
+     return [];
+    }
+   }));
 
-   const results=await Promise.all(
-    batch.map(repo=>getRepoPhotos(repo))
-   );
-
-   results.forEach(list=>photos.push(...list));
-
-   completed+=batch.length;
-   render();
+   results.flat().forEach(file=>{
+    if(imageExt.test(file.path))photos.push(file);
+    else if(videoExt.test(file.path))videos.push(file);
+    else if(docExt.test(file.path))documents.push(file);
+   });
 
    statusBox.textContent=
-    `Analisados ${completed} de ${total} repositórios • ${photos.length} fotos encontradas`;
+    `${Math.min(i+3,repoList.length)} de ${repoList.length} repositórios analisados. ${photos.length} fotos encontradas.`;
+
+   render();
   }
 
+  renderVideos();
+  renderDocuments();
+
   statusBox.textContent=
-   `Concluído! ${photos.length} fotos encontradas em ${total} repositórios.`;
+   `Concluído: ${photos.length} fotos, ${videos.length} vídeos e ${documents.length} documentos.`;
 
  }catch(error){
-  statusBox.textContent=error.message+
-   " As fotos já encontradas continuam disponíveis.";
-  render();
+  statusBox.textContent=error.message;
  }finally{
   loading=false;
+  render();
  }
 }
 
 function filteredPhotos(){
  const term=document.getElementById("search").value.toLowerCase();
-
- return photos.filter(photo=>{
-  const repoMatch=selectedRepo==="all" || photo.repo===selectedRepo;
-  const textMatch=(photo.name+" "+photo.repo+" "+photo.path)
-   .toLowerCase().includes(term);
-
-  return repoMatch && textMatch;
- });
+ return photos.filter(photo=>
+  (selectedRepo==="all"||photo.repo===selectedRepo)&&
+  (photo.name+" "+photo.repo+" "+photo.path).toLowerCase().includes(term)
+ );
 }
 
 function render(){
  const list=filteredPhotos();
  const pages=Math.max(1,Math.ceil(list.length/PER_PAGE));
-
  if(currentPage>pages)currentPage=pages;
 
- const start=(currentPage-1)*PER_PAGE;
- const visible=list.slice(start,start+PER_PAGE);
-
+ const visible=list.slice((currentPage-1)*PER_PAGE,currentPage*PER_PAGE);
  gallery.innerHTML="";
 
  visible.forEach(photo=>{
@@ -371,20 +374,48 @@ function render(){
   const info=document.createElement("p");
   info.textContent=photo.name+" • "+photo.repo;
 
-  card.appendChild(img);
-  card.appendChild(info);
+  card.append(img,info);
   gallery.appendChild(card);
  });
 
  document.getElementById("page").textContent=
   `Página ${currentPage} de ${pages}`;
-
  document.getElementById("prev").disabled=currentPage<=1;
  document.getElementById("next").disabled=currentPage>=pages;
+}
 
- if(!visible.length && !loading){
-  gallery.innerHTML="<p>Nenhuma foto encontrada.</p>";
- }
+function renderVideos(){
+ const area=document.getElementById("videoList");
+ area.innerHTML="";
+ videos.forEach(file=>{
+  const div=document.createElement("div");
+  div.className="folder";
+  const link=document.createElement("a");
+  link.href=file.url;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="▶ "+file.name+" • "+file.repo;
+  div.appendChild(link);
+  area.appendChild(div);
+ });
+ if(!videos.length)area.textContent="Nenhum vídeo encontrado.";
+}
+
+function renderDocuments(){
+ const area=document.getElementById("documentList");
+ area.innerHTML="";
+ documents.forEach(file=>{
+  const div=document.createElement("div");
+  div.className="folder";
+  const link=document.createElement("a");
+  link.href=file.url;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="📄 "+file.name+" • "+file.repo;
+  div.appendChild(link);
+  area.appendChild(div);
+ });
+ if(!documents.length)area.textContent="Nenhum documento encontrado.";
 }
 
 function showImage(url){
@@ -398,15 +429,10 @@ document.getElementById("close").onclick=()=>{
 };
 
 document.getElementById("prev").onclick=()=>{
- if(currentPage>1){
-  currentPage--;
-  render();
- }
+ if(currentPage>1){currentPage--;render();}
 };
-
 document.getElementById("next").onclick=()=>{
- currentPage++;
- render();
+ currentPage++;render();
 };
 
 repoSelect.onchange=()=>{
@@ -420,12 +446,18 @@ document.getElementById("search").oninput=()=>{
  render();
 };
 
-document.getElementById("refresh").onclick=()=>{
- loadGallery(true);
-};
+document.getElementById("refresh").onclick=()=>loadGallery(true);
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById(button.dataset.tab).classList.add("active");
+ };
+});
 
 loadGallery();
 </script>
-
 </body>
 </html>

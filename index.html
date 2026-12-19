@@ -8,456 +8,892 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#fff;
+ background:#f4f5f7;
  color:#222;
 }
+
 header{
- background:#fff;
- border-bottom:1px solid #ddd;
- padding:22px 16px;
+ background:#111;
+ color:white;
+ padding:25px 18px;
+ text-align:center;
 }
-.container{max-width:1200px;margin:auto;padding:18px}
-h2{margin:0}
-.sub{color:#777;font-size:13px;margin-top:7px}
+
+header h1{
+ margin:0;
+ letter-spacing:3px;
+ font-size:27px;
+}
+
+header p{
+ color:#bbb;
+ margin:8px 0 0;
+}
+
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:18px;
+}
+
 nav{
- display:flex;gap:8px;flex-wrap:wrap;
- margin:20px 0;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:20px;
 }
+
 nav button{
- background:#f1f1f1;color:#222;
- border:1px solid #ddd;
- padding:12px 15px;border-radius:7px;
-}
-nav button.active{
- background:#174ea6;color:white;
-}
-.controls{
- display:flex;gap:10px;flex-wrap:wrap;
- margin:20px 0;
-}
-input,select,button{
- padding:12px;border:1px solid #ddd;
- border-radius:7px;font-size:14px;
-}
-input,select{flex:1;min-width:150px}
-button{cursor:pointer}
-.primary{background:#174ea6;color:white;border:0}
-#status{font-size:13px;color:#777;margin:15px 0}
-#gallery{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
- gap:12px;
-}
-.photo{
- background:white;border:1px solid #eee;
- border-radius:9px;overflow:hidden;
-}
-.photo img{
- width:100%;height:155px;
- object-fit:cover;display:block;
+ flex:1;
+ min-width:130px;
+ padding:13px 10px;
+ border:0;
+ background:#ddd;
+ border-radius:5px;
+ font-weight:bold;
  cursor:pointer;
 }
+
+nav button.active{
+ background:#111;
+ color:white;
+}
+
+.controls{
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:10px;
+ margin-bottom:15px;
+}
+
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:5px;
+ background:white;
+ font-size:15px;
+}
+
+#status{
+ background:white;
+ padding:12px;
+ border-radius:5px;
+ margin-bottom:15px;
+ color:#555;
+ font-size:14px;
+}
+
+#gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+ gap:13px;
+}
+
+.photo{
+ background:white;
+ border-radius:7px;
+ overflow:hidden;
+ box-shadow:0 2px 7px #0001;
+ cursor:pointer;
+}
+
+.photo img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+ display:block;
+ background:#eee;
+}
+
 .photo p{
- padding:8px;margin:0;
- font-size:12px;overflow-wrap:anywhere;
+ padding:9px;
+ margin:0;
+ font-size:12px;
+ overflow-wrap:anywhere;
 }
+
+.file{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ background:white;
+ padding:14px;
+ margin-bottom:9px;
+ border-radius:6px;
+ box-shadow:0 1px 4px #0001;
+}
+
+.file-name{
+ overflow-wrap:anywhere;
+ font-size:14px;
+}
+
+.file a{
+ color:#111;
+ font-weight:bold;
+ text-decoration:none;
+ white-space:nowrap;
+}
+
 .pagination{
- display:flex;justify-content:center;
- align-items:center;gap:15px;margin:25px 0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:15px;
+ margin:25px 0;
 }
-.section{display:none}
-.section.active{display:block}
-.folder{
- border:1px solid #ddd;border-radius:9px;
- padding:18px;margin:10px 0;
- display:flex;align-items:center;gap:12px;
+
+.pagination button{
+ border:0;
+ background:#111;
+ color:white;
+ padding:11px 18px;
+ border-radius:5px;
+ cursor:pointer;
 }
-.folder strong{display:block}
-.folder small{color:#777}
-#viewer{
- display:none;position:fixed;inset:0;
- background:#000e;z-index:10;
- justify-content:center;align-items:center;
- padding:15px;
+
+.pagination button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
 }
-#viewer img{max-width:100%;max-height:85vh}
-#viewer button{position:absolute;right:15px;top:15px}
-footer{text-align:center;color:#888;padding:25px;font-size:12px}
+
+button:disabled{
+ cursor:not-allowed;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+ font-size:12px;
+}
+
+@media(max-width:600px){
+ .controls{grid-template-columns:1fr}
+ #gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo img{height:135px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="container">
-  <h2>WALKER MÍDIA</h2>
-  <div class="sub">Central de arquivos e projetos</div>
- </div>
+ <h1>WALKER MÍDIA</h1>
+ <p>Galeria de arquivos e documentos</p>
 </header>
 
-<main class="container">
+<div class="container">
 
 <nav>
- <button class="active" data-tab="fotos">Fotos</button>
- <button data-tab="videos">Vídeos</button>
- <button data-tab="pix">Comprovantes PIX</button>
- <button data-tab="documentos">Documentos</button>
+ <button class="active" data-tab="fotos">FOTOS</button>
+ <button data-tab="videos">VÍDEOS</button>
+ <button data-tab="pix">COMPROVANTES PIX</button>
+ <button data-tab="documentos">DOCUMENTOS</button>
 </nav>
 
-<section id="fotos" class="section active">
- <h3>Galeria de fotos</h3>
- <div class="controls">
-  <select id="repos">
-   <option value="all">Todos os repositórios</option>
-  </select>
-  <input id="search" placeholder="Pesquisar foto...">
-  <button class="primary" id="refresh">Atualizar</button>
- </div>
- <div id="status">Preparando galeria...</div>
- <div id="gallery"></div>
- <div class="pagination">
-  <button id="prev">Anterior</button>
-  <span id="page">Página 1</span>
-  <button id="next">Próxima</button>
- </div>
-</section>
+<div class="controls">
+ <input id="search" type="search" placeholder="Pesquisar arquivos...">
 
-<section id="videos" class="section">
- <h3>Vídeos do GitHub</h3>
- <p>Arquivos de vídeo encontrados nos repositórios públicos.</p>
- <div id="videoList"></div>
-</section>
-
-<section id="pix" class="section">
- <h3>Comprovantes PIX</h3>
- <div class="folder">
-  <span>📁</span>
-  <div>
-   <strong>Comprovantes PIX</strong>
-   <small>Área reservada para organização dos comprovantes.</small>
-  </div>
- </div>
- <p>Os comprovantes privados não são acessados nesta versão. Não publique documentos financeiros em repositórios públicos.</p>
-</section>
-
-<section id="documentos" class="section">
- <h3>Documentos</h3>
- <div id="documentList"></div>
-</section>
-
-</main>
-
-<div id="viewer">
- <button id="close">Fechar ✕</button>
- <img id="bigImage" alt="Imagem ampliada">
+ <select id="repoFilter">
+  <option value="">Todos os repositórios</option>
+ </select>
 </div>
 
-<footer>WALKER MÍDIA • Seus arquivos organizados</footer>
+<div id="status">Carregando arquivos do GitHub...</div>
+
+<div id="gallery"></div>
+
+<div class="pagination">
+ <button id="prev" disabled>Anterior</button>
+ <span id="pageInfo">Página 1 de 1</span>
+ <button id="next" disabled>Próxima</button>
+</div>
+
+</div>
+
+<footer>
+ WALKER MÍDIA — Criar sistemas personalizados
+</footer>
 
 <script>
-const USER="walker484";
-const PER_PAGE=30;
-const CACHE_HOURS=24;
+"use strict";
 
-let photos=[];
-let videos=[];
-let documents=[];
-let currentPage=1;
-let selectedRepo="all";
-let repoList=[];
-let loading=false;
+/* CONFIGURAÇÕES */
 
-const gallery=document.getElementById("gallery");
-const statusBox=document.getElementById("status");
-const repoSelect=document.getElementById("repos");
+const USER = "walker484";
+const PER_PAGE = 30;
+const CACHE_HOURS = 24;
 
-const imageExt=/\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i;
-const videoExt=/\.(mp4|webm|mov|m4v|ogv)$/i;
-const docExt=/\.(pdf|doc|docx|xls|xlsx|txt|csv)$/i;
+const EXTENSIONS = {
+ fotos:["jpg","jpeg","png","gif","webp","bmp","svg"],
+ videos:["mp4","webm","mov","avi","m4v"],
+ documentos:["pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv"]
+};
 
-function openDB(){
+let allFiles = [];
+let currentTab = "fotos";
+let currentPage = 1;
+let filteredFiles = [];
+
+const gallery = document.getElementById("gallery");
+const statusBox = document.getElementById("status");
+const searchInput = document.getElementById("search");
+const repoFilter = document.getElementById("repoFilter");
+const pageInfo = document.getElementById("pageInfo");
+
+/* EXTENSÕES */
+
+function extension(path){
+ return path.split(".").pop().toLowerCase();
+}
+
+function isImage(file){
+ return EXTENSIONS.fotos.includes(extension(file.path));
+}
+
+function isVideo(file){
+ return EXTENSIONS.videos.includes(extension(file.path));
+}
+
+function isDocument(file){
+ return EXTENSIONS.documentos.includes(extension(file.path));
+}
+
+function isPix(file){
+ return /pix|comprovante|recibo|pagamento/i.test(file.path);
+}
+
+/* LINK ORIGINAL DO GITHUB */
+
+function rawUrl(repo,branch,path){
+ const branchPath = branch.split("/")
+  .map(encodeURIComponent)
+  .join("/");
+
+ const filePath = path.split("/")
+  .map(encodeURIComponent)
+  .join("/");
+
+ return "https://raw.githubusercontent.com/" +
+ USER + "/" +
+ encodeURIComponent(repo) + "/" +
+ branchPath + "/" +
+ filePath;
+}
+
+/* BANCO LOCAL DE CACHE */
+
+function openDatabase(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open("WalkerMidia",1);
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains("cache"))
-    db.createObjectStore("cache");
+
+  const request = indexedDB.open("WalkerMidiaCache",1);
+
+  request.onupgradeneeded = ()=>{
+   const db = request.result;
+
+   if(!db.objectStoreNames.contains("arquivos")){
+    db.createObjectStore("arquivos");
+   }
   };
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
+
+  request.onsuccess = ()=>{
+   resolve(request.result);
+  };
+
+  request.onerror = ()=>{
+   reject(request.error);
+  };
+
  });
 }
 
-async function getCache(key){
+async function readCache(){
+
  try{
-  const db=await openDB();
+
+  const db = await openDatabase();
+
   return await new Promise(resolve=>{
-   const req=db.transaction("cache","readonly")
-    .objectStore("cache").get(key);
-   req.onsuccess=()=>{
-    const item=req.result;
-    resolve(item && Date.now()-item.time<CACHE_HOURS*3600000
-     ?item.data:null);
-   };
-   req.onerror=()=>resolve(null);
-  });
- }catch(e){return null}
-}
 
-async function saveCache(key,data){
- try{
-  const db=await openDB();
-  db.transaction("cache","readwrite")
-   .objectStore("cache").put({time:Date.now(),data},key);
- }catch(e){}
-}
+   const transaction = db.transaction("arquivos","readonly");
 
-async function github(url){
- const response=await fetch(url);
+   const request = transaction
+    .objectStore("arquivos")
+    .get("dados");
 
- if(response.status===403 || response.status===429){
-  throw new Error("Limite de consultas do GitHub atingido. Aguarde e tente novamente.");
- }
- if(!response.ok)
-  throw new Error("Erro no GitHub: "+response.status);
+   request.onsuccess = ()=>{
 
- return response.json();
-}
+    const data = request.result;
 
-async function getRepos(){
- const cached=await getCache("repos");
- if(cached)return cached;
-
- let all=[];
- for(let page=1;page<=3;page++){
-  const data=await github(
-   `https://api.github.com/users/${USER}/repos?type=public&per_page=100&page=${page}`
-  );
-  all=all.concat(data);
-  if(data.length<100)break;
- }
- all=all.filter(r=>!r.archived);
- await saveCache("repos",all);
- return all;
-}
-
-function rawURL(repo,branch,path){
- return `https://raw.githubusercontent.com/${USER}/${repo}/${encodeURIComponent(branch)}/${path.split("/").map(encodeURIComponent).join("/")}`;
-}
-
-async function getRepoFiles(repo){
- const key="files_"+repo.name;
- const cached=await getCache(key);
- if(cached)return cached;
-
- const branch=encodeURIComponent(repo.default_branch);
- const tree=await github(
-  `https://api.github.com/repos/${USER}/${repo.name}/git/trees/${branch}?recursive=1`
- );
-
- if(tree.truncated)
-  throw new Error("Repositório muito grande: "+repo.name);
-
- const files=tree.tree.filter(f=>f.type==="blob").map(file=>({
-  name:file.path.split("/").pop(),
-  path:file.path,
-  repo:repo.name,
-  url:rawURL(repo.name,repo.default_branch,file.path)
- }));
-
- await saveCache(key,files);
- return files;
-}
-
-function populateRepos(){
- repoSelect.innerHTML='<option value="all">Todos os repositórios</option>';
- repoList.forEach(repo=>{
-  const option=document.createElement("option");
-  option.value=repo.name;
-  option.textContent=repo.name;
-  repoSelect.appendChild(option);
- });
-}
-
-async function loadGallery(force=false){
- if(loading)return;
- loading=true;
-
- photos=[];
- videos=[];
- documents=[];
- gallery.innerHTML="";
- document.getElementById("videoList").innerHTML="";
- document.getElementById("documentList").innerHTML="";
-
- try{
-  statusBox.textContent="Localizando repositórios...";
-
-  if(force){
-   const db=await openDB();
-   await new Promise(resolve=>{
-    const tx=db.transaction("cache","readwrite");
-    tx.objectStore("cache").clear();
-    tx.oncomplete=resolve;
-    tx.onerror=resolve;
-   });
-  }
-
-  repoList=await getRepos();
-  populateRepos();
-
-  for(let i=0;i<repoList.length;i+=3){
-   const batch=repoList.slice(i,i+3);
-   const results=await Promise.all(batch.map(async repo=>{
-    try{return await getRepoFiles(repo)}
-    catch(e){
-     console.warn(repo.name,e);
-     return [];
+    if(
+     data &&
+     data.files &&
+     Date.now() - data.time < CACHE_HOURS*60*60*1000
+    ){
+     resolve(data.files);
+    }else{
+     resolve(null);
     }
-   }));
 
-   results.flat().forEach(file=>{
-    if(imageExt.test(file.path))photos.push(file);
-    else if(videoExt.test(file.path))videos.push(file);
-    else if(docExt.test(file.path))documents.push(file);
-   });
+   };
 
-   statusBox.textContent=
-    `${Math.min(i+3,repoList.length)} de ${repoList.length} repositórios analisados. ${photos.length} fotos encontradas.`;
+   request.onerror = ()=>{
+    resolve(null);
+   };
 
-   render();
-  }
-
-  renderVideos();
-  renderDocuments();
-
-  statusBox.textContent=
-   `Concluído: ${photos.length} fotos, ${videos.length} vídeos e ${documents.length} documentos.`;
+  });
 
  }catch(error){
-  statusBox.textContent=error.message;
- }finally{
-  loading=false;
-  render();
+
+  console.warn("Erro ao ler cache:",error);
+  return null;
+
  }
 }
 
-function filteredPhotos(){
- const term=document.getElementById("search").value.toLowerCase();
- return photos.filter(photo=>
-  (selectedRepo==="all"||photo.repo===selectedRepo)&&
-  (photo.name+" "+photo.repo+" "+photo.path).toLowerCase().includes(term)
- );
+async function saveCache(files){
+
+ try{
+
+  const db = await openDatabase();
+
+  await new Promise((resolve,reject)=>{
+
+   const transaction = db.transaction("arquivos","readwrite");
+
+   transaction.objectStore("arquivos").put({
+    time:Date.now(),
+    files:files
+   },"dados");
+
+   transaction.oncomplete = ()=>resolve();
+   transaction.onerror = ()=>reject(transaction.error);
+
+  });
+
+ }catch(error){
+
+  console.warn("Não foi possível salvar o cache:",error);
+
+ }
+
 }
+
+/* BUSCAR REPOSITÓRIOS */
+
+async function getRepositories(){
+
+ let repos = [];
+ let page = 1;
+
+ while(true){
+
+  const response = await fetch(
+   "https://api.github.com/users/" +
+   USER +
+   "/repos?per_page=100&page=" +
+   page +
+   "&sort=updated"
+  );
+
+  if(!response.ok){
+   throw new Error(
+    "Não foi possível carregar os repositórios. Código: " +
+    response.status
+   );
+  }
+
+  const batch = await response.json();
+
+  repos = repos.concat(batch);
+
+  if(batch.length < 100){
+   break;
+  }
+
+  page++;
+ }
+
+ return repos;
+}
+
+/* BUSCAR ARQUIVOS DE CADA REPOSITÓRIO */
+
+async function getRepositoryFiles(repo){
+
+ const branch = repo.default_branch || "main";
+
+ const branchPath = branch.split("/")
+  .map(encodeURIComponent)
+  .join("/");
+
+ const response = await fetch(
+  "https://api.github.com/repos/" +
+  USER + "/" +
+  encodeURIComponent(repo.name) +
+  "/git/trees/" +
+  branchPath +
+  "?recursive=1"
+ );
+
+ if(!response.ok){
+
+  console.warn(
+   "Não foi possível consultar:",
+   repo.name,
+   response.status
+  );
+
+  return [];
+ }
+
+ const data = await response.json();
+
+ if(data.truncated){
+  console.warn("Lista incompleta:",repo.name);
+ }
+
+ return (data.tree || [])
+
+  .filter(item=>item.type==="blob")
+
+  .map(item=>({
+
+   repo:repo.name,
+   branch:branch,
+   path:item.path,
+
+   url:rawUrl(
+    repo.name,
+    branch,
+    item.path
+   )
+
+  }));
+
+}
+
+/* CARREGAMENTO PRINCIPAL */
+
+async function loadAllFiles(){
+
+ statusBox.textContent = "Verificando arquivos salvos...";
+
+ try{
+
+  const cached = await readCache();
+
+  if(cached){
+
+   allFiles = cached;
+
+   populateRepositories();
+
+   applyFilters();
+
+   statusBox.textContent =
+    allFiles.length + " arquivos carregados do cache.";
+
+   return;
+
+  }
+
+  statusBox.textContent = "Buscando repositórios públicos...";
+
+  const repos = await getRepositories();
+
+  let files = [];
+
+  for(let i=0;i<repos.length;i++){
+
+   const repo = repos[i];
+
+   statusBox.textContent =
+    "Analisando " +
+    repo.name +
+    " (" + (i+1) + "/" + repos.length + ")";
+
+   try{
+
+    const result = await getRepositoryFiles(repo);
+
+    files = files.concat(result);
+
+   }catch(error){
+
+    console.warn("Erro no repositório:",repo.name,error);
+
+   }
+
+  }
+
+  allFiles = files;
+
+  await saveCache(allFiles);
+
+  populateRepositories();
+
+  applyFilters();
+
+  statusBox.textContent =
+   allFiles.length + " arquivos encontrados.";
+
+  if(allFiles.length === 0){
+   statusBox.textContent =
+    "Nenhum arquivo encontrado nos repositórios consultados.";
+  }
+
+ }catch(error){
+
+  console.error(error);
+
+  statusBox.textContent =
+   "Erro ao carregar: " + error.message;
+
+  gallery.innerHTML =
+   "<p>Não foi possível carregar os arquivos. Tente atualizar a página mais tarde.</p>";
+
+ }
+
+}
+
+/* FILTRO DE REPOSITÓRIOS */
+
+function populateRepositories(){
+
+ const repos = [
+  ...new Set(allFiles.map(file=>file.repo))
+ ];
+
+ repos.sort((a,b)=>a.localeCompare(b));
+
+ repoFilter.innerHTML =
+  '<option value="">Todos os repositórios</option>';
+
+ repos.forEach(repo=>{
+
+  const option = document.createElement("option");
+
+  option.value = repo;
+  option.textContent = repo;
+
+  repoFilter.appendChild(option);
+
+ });
+
+}
+
+/* FILTRO POR CATEGORIA */
+
+function getFilesByTab(){
+
+ if(currentTab === "fotos"){
+  return allFiles.filter(isImage);
+ }
+
+ if(currentTab === "videos"){
+  return allFiles.filter(isVideo);
+ }
+
+ if(currentTab === "pix"){
+
+  return allFiles.filter(file=>
+   isPix(file) &&
+   (isImage(file) || isDocument(file))
+  );
+
+ }
+
+ if(currentTab === "documentos"){
+  return allFiles.filter(isDocument);
+ }
+
+ return [];
+
+}
+
+/* BUSCA E FILTROS */
+
+function applyFilters(){
+
+ const term = searchInput.value.trim().toLowerCase();
+
+ const selectedRepo = repoFilter.value;
+
+ filteredFiles = getFilesByTab().filter(file=>{
+
+  const matchesText =
+   file.path.toLowerCase().includes(term) ||
+   file.repo.toLowerCase().includes(term);
+
+  const matchesRepo =
+   !selectedRepo || file.repo === selectedRepo;
+
+  return matchesText && matchesRepo;
+
+ });
+
+ currentPage = 1;
+
+ render();
+
+}
+
+/* RENDERIZAÇÃO */
 
 function render(){
- const list=filteredPhotos();
- const pages=Math.max(1,Math.ceil(list.length/PER_PAGE));
- if(currentPage>pages)currentPage=pages;
 
- const visible=list.slice((currentPage-1)*PER_PAGE,currentPage*PER_PAGE);
- gallery.innerHTML="";
+ gallery.innerHTML = "";
 
- visible.forEach(photo=>{
-  const card=document.createElement("div");
-  card.className="photo";
+ const totalPages = Math.max(
+  1,
+  Math.ceil(filteredFiles.length / PER_PAGE)
+ );
 
-  const img=document.createElement("img");
-  img.src=photo.url;
-  img.loading="lazy";
-  img.alt=photo.name;
-  img.onclick=()=>showImage(photo.url);
+ if(currentPage > totalPages){
+  currentPage = totalPages;
+ }
 
-  const info=document.createElement("p");
-  info.textContent=photo.name+" • "+photo.repo;
+ const start = (currentPage - 1) * PER_PAGE;
 
-  card.append(img,info);
-  gallery.appendChild(card);
+ const pageFiles = filteredFiles.slice(
+  start,
+  start + PER_PAGE
+ );
+
+ if(pageFiles.length === 0){
+
+  gallery.innerHTML =
+   "<p>Nenhum arquivo encontrado nesta categoria.</p>";
+
+ }
+
+ pageFiles.forEach(file=>{
+
+  if(currentTab === "fotos" || currentTab === "pix"){
+
+   if(isImage(file)){
+
+    gallery.appendChild(createPhotoCard(file));
+
+   }else{
+
+    gallery.appendChild(createFileCard(file));
+
+   }
+
+  }else if(currentTab === "videos"){
+
+   gallery.appendChild(createVideoCard(file));
+
+  }else{
+
+   gallery.appendChild(createFileCard(file));
+
+  }
+
  });
 
- document.getElementById("page").textContent=
-  `Página ${currentPage} de ${pages}`;
- document.getElementById("prev").disabled=currentPage<=1;
- document.getElementById("next").disabled=currentPage>=pages;
+ pageInfo.textContent =
+  "Página " + currentPage + " de " + totalPages;
+
+ document.getElementById("prev").disabled =
+  currentPage <= 1;
+
+ document.getElementById("next").disabled =
+  currentPage >= totalPages;
+
+ statusBox.textContent =
+  filteredFiles.length + " arquivo(s) encontrados.";
+
 }
 
-function renderVideos(){
- const area=document.getElementById("videoList");
- area.innerHTML="";
- videos.forEach(file=>{
-  const div=document.createElement("div");
-  div.className="folder";
-  const link=document.createElement("a");
-  link.href=file.url;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="▶ "+file.name+" • "+file.repo;
-  div.appendChild(link);
-  area.appendChild(div);
- });
- if(!videos.length)area.textContent="Nenhum vídeo encontrado.";
+/* CARTÃO DE FOTO */
+
+function createPhotoCard(file){
+
+ const card = document.createElement("div");
+
+ card.className = "photo";
+
+ const img = document.createElement("img");
+
+ img.src = file.url;
+ img.alt = file.path;
+ img.loading = "lazy";
+
+ img.onclick = ()=>{
+  showImage(file.url);
+ };
+
+ img.onerror = ()=>{
+  img.alt = "Imagem indisponível";
+ };
+
+ const name = document.createElement("p");
+
+ name.textContent =
+  file.repo + " / " + file.path;
+
+ card.appendChild(img);
+ card.appendChild(name);
+
+ return card;
+
 }
 
-function renderDocuments(){
- const area=document.getElementById("documentList");
- area.innerHTML="";
- documents.forEach(file=>{
-  const div=document.createElement("div");
-  div.className="folder";
-  const link=document.createElement("a");
-  link.href=file.url;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="📄 "+file.name+" • "+file.repo;
-  div.appendChild(link);
-  area.appendChild(div);
- });
- if(!documents.length)area.textContent="Nenhum documento encontrado.";
-}
+/* ABRIR FOTO EM OUTRA ABA */
 
 function showImage(url){
- document.getElementById("bigImage").src=url;
- document.getElementById("viewer").style.display="flex";
+
+ window.open(
+  url,
+  "_blank",
+  "noopener,noreferrer"
+ );
+
 }
 
-document.getElementById("close").onclick=()=>{
- document.getElementById("viewer").style.display="none";
- document.getElementById("bigImage").src="";
-};
+/* CARTÃO DE DOCUMENTO */
 
-document.getElementById("prev").onclick=()=>{
- if(currentPage>1){currentPage--;render();}
-};
-document.getElementById("next").onclick=()=>{
- currentPage++;render();
-};
+function createFileCard(file){
 
-repoSelect.onchange=()=>{
- selectedRepo=repoSelect.value;
- currentPage=1;
- render();
-};
+ const card = document.createElement("div");
 
-document.getElementById("search").oninput=()=>{
- currentPage=1;
- render();
-};
+ card.className = "file";
 
-document.getElementById("refresh").onclick=()=>loadGallery(true);
+ const name = document.createElement("div");
+
+ name.className = "file-name";
+
+ name.textContent =
+  file.repo + " / " + file.path;
+
+ const link = document.createElement("a");
+
+ link.href = file.url;
+ link.target = "_blank";
+ link.rel = "noopener noreferrer";
+ link.textContent = "ABRIR";
+
+ card.appendChild(name);
+ card.appendChild(link);
+
+ return card;
+
+}
+
+/* CARTÃO DE VÍDEO */
+
+function createVideoCard(file){
+
+ const card = document.createElement("div");
+
+ card.className = "file";
+
+ const name = document.createElement("div");
+
+ name.className = "file-name";
+
+ name.textContent =
+  "▶ " + file.repo + " / " + file.path;
+
+ const link = document.createElement("a");
+
+ link.href = file.url;
+ link.target = "_blank";
+ link.rel = "noopener noreferrer";
+ link.textContent = "ASSISTIR";
+
+ card.appendChild(name);
+ card.appendChild(link);
+
+ return card;
+
+}
+
+/* NAVEGAÇÃO DAS CATEGORIAS */
 
 document.querySelectorAll("nav button").forEach(button=>{
- button.onclick=()=>{
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+
+ button.addEventListener("click",()=>{
+
+  document.querySelectorAll("nav button").forEach(item=>{
+   item.classList.remove("active");
+  });
+
   button.classList.add("active");
-  document.getElementById(button.dataset.tab).classList.add("active");
- };
+
+  currentTab = button.dataset.tab;
+
+  currentPage = 1;
+
+  applyFilters();
+
+ });
+
 });
 
-loadGallery();
+/* PESQUISA */
+
+searchInput.addEventListener("input",()=>{
+
+ applyFilters();
+
+});
+
+/* FILTRO DE REPOSITÓRIO */
+
+repoFilter.addEventListener("change",()=>{
+
+ applyFilters();
+
+});
+
+/* PÁGINA ANTERIOR */
+
+document.getElementById("prev").addEventListener("click",()=>{
+
+ if(currentPage > 1){
+
+  currentPage--;
+
+  render();
+
+ }
+
+});
+
+/* PRÓXIMA PÁGINA */
+
+document.getElementById("next").addEventListener("click",()=>{
+
+ const totalPages = Math.ceil(
+  filteredFiles.length / PER_PAGE
+ );
+
+ if(currentPage < totalPages){
+
+  currentPage++;
+
+  render();
+
+ }
+
+});
+
+/* INICIALIZAÇÃO */
+
+loadAllFiles();
+
 </script>
+
 </body>
 </html>
